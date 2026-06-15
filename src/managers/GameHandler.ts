@@ -773,7 +773,8 @@ export class GameHandler {
         room.gameState.currentQuestion = {
             id: `q_${Date.now()}`,
             type: 'the_closest',
-            text: q.question
+            text: q.question,
+            unit: q.unit || ''
         };
 
         io.to(room.id).emit('new_round', {

@@ -41,7 +41,28 @@ export const QUESTIONS_MOST_LIKELY: any = {
         "Qui se tromperait de prénom ?",
         "Qui ferait semblant d’aimer un cadeau ?",
         "Qui raconterait une anecdote beaucoup trop longue ?",
-        "Qui ferait confiance trop facilement ?"
+        "Qui ferait confiance trop facilement ?",
+        // === Ajouts v1.0.1 ===
+        "Qui finirait sur un yacht à Saint-Tropez ?",
+        "Qui se ferait arnaquer dans une boutique souvenir ?",
+        "Qui ferait un fail viral sur TikTok ?",
+        "Qui partirait en road-trip sans plan ?",
+        "Qui se perdrait dans IKEA ?",
+        "Qui oserait passer dans une émission de télé-réalité ?",
+        "Qui irait au resto sans son portefeuille ?",
+        "Qui finirait par chanter du karaoké à 3h du mat' ?",
+        "Qui aurait une collection bizarre cachée chez lui ?",
+        "Qui ferait une crise pour un parking ?",
+        "Qui passerait 2h à choisir un film sur Netflix ?",
+        "Qui parlerait tout seul dans la rue sans le réaliser ?",
+        "Qui ferait croire à ses parents qu'il a un meilleur job ?",
+        "Qui oublierait le nom de sa propre rue ?",
+        "Qui rangerait sa chambre seulement avant une visite ?",
+        "Qui prendrait des photos de sa nourriture avant de manger ?",
+        "Qui se ferait avoir par une fake news ?",
+        "Qui irait à un mariage en jogging ?",
+        "Qui se filmerait pendant 1h sans s'en rendre compte ?",
+        "Qui répondrait à un mail pro de manière trop décontractée ?"
     ],
 
     hot: [
@@ -69,7 +90,28 @@ export const QUESTIONS_MOST_LIKELY: any = {
         "Qui a déjà menti pour coucher ?",
         "Qui est le plus difficile à satisfaire ?",
         "Qui devient bizarre quand il est attiré ?",
-        "Qui a déjà été surpris au mauvais moment ?"
+        "Qui a déjà été surpris au mauvais moment ?",
+        // === Ajouts v1.0.1 ===
+        "Qui a déjà liké une story par erreur après avoir scrollé loin ?",
+        "Qui a un type physique très précis qu'il n'avoue pas ?",
+        "Qui ferait un coup d'un soir avec quelqu'un de connu ?",
+        "Qui réagirait étrangement face à un compliment direct ?",
+        "Qui aurait un cinéma mental avec quelqu'un dans le groupe ?",
+        "Qui a déjà inventé une excuse pour partir tôt d'un date ?",
+        "Qui drague mieux par message qu'en vrai ?",
+        "Qui a déjà fait un date sans le considérer comme tel ?",
+        "Qui a déjà ghosté quelqu'un pour rien ?",
+        "Qui mettrait des heures à répondre par jeu ?",
+        "Qui aurait fait un date juste pour le restaurant ?",
+        "Qui aurait un fantasme lié au boulot ?",
+        "Qui a déjà fait semblant d'être célibataire ?",
+        "Qui a déjà eu un crush sur un personnage de série ?",
+        "Qui ferait une déclaration en plein restaurant ?",
+        "Qui aurait un secret coquin qui ferait rougir sa mère ?",
+        "Qui a déjà confondu un date avec une rencontre amicale ?",
+        "Qui aurait un voyage 'spécial' en tête depuis longtemps ?",
+        "Qui aurait peur qu'on lise ses DMs ?",
+        "Qui s'imagine déjà marié en premier date ?"
     ],
 
     trash: [
@@ -97,7 +139,28 @@ export const QUESTIONS_MOST_LIKELY: any = {
         "Qui se victimise tout le temps ?",
         "Qui ne s’excuse jamais ?",
         "Qui a déjà dépassé les limites ?",
-        "Qui mérite clairement un karma ?"
+        "Qui mérite clairement un karma ?",
+        // === Ajouts v1.0.1 ===
+        "Qui parle dans le dos de tout le monde dans cette pièce ?",
+        "Qui ferait semblant d'être pote avec quelqu'un pour ses contacts ?",
+        "Qui aurait déjà recopié une dissertation entière ?",
+        "Qui ferait un drama Instagram pour des likes ?",
+        "Qui change d'opinion selon qui est en face ?",
+        "Qui aurait piraté le compte d'un ex ?",
+        "Qui ferait monter une rumeur pour le fun ?",
+        "Qui se vanterait d'un truc qu'il n'a pas fait ?",
+        "Qui regarderait dans le téléphone de son date ?",
+        "Qui aurait déjà juré sur quelqu'un en mentant ?",
+        "Qui ferait semblant d'avoir oublié son portefeuille au resto ?",
+        "Qui prétendrait être malade pour éviter une soirée ?",
+        "Qui aurait piqué un truc à un pote sans rendre ?",
+        "Qui aurait léché une bonne note d'un prof ?",
+        "Qui aurait inventé un drame pour attirer l'attention ?",
+        "Qui aurait dit du mal d'un pote à son couple ?",
+        "Qui balancerait un secret pour s'amuser ?",
+        "Qui mentirait sur son CV sans hésiter ?",
+        "Qui aurait revendu un cadeau reçu ?",
+        "Qui ferait passer un échec pour un succès sur les réseaux ?"
     ]
 };
 
@@ -132,7 +195,28 @@ export const QUESTIONS_NEVER_HAVE_I_EVER: any = {
         "Je n'ai jamais fait une excuse bidon.",
         "Je n'ai jamais fait le mort par message.",
         "Je n'ai jamais jugé quelqu’un sur son apparence.",
-        "Je n'ai jamais été gêné par quelqu’un ici."
+        "Je n'ai jamais été gêné par quelqu’un ici.",
+        // === Ajouts v1.0.1 ===
+        "Je n'ai jamais fait semblant d'avoir vu un film pour ne pas paraître bête.",
+        "Je n'ai jamais googlé mon propre prénom.",
+        "Je n'ai jamais menti sur mon âge.",
+        "Je n'ai jamais pris un selfie en pleurant.",
+        "Je n'ai jamais bloqué quelqu'un de la famille.",
+        "Je n'ai jamais regardé un tuto YouTube avant un rdv médical.",
+        "Je n'ai jamais payé un truc avec de la monnaie embarrassante.",
+        "Je n'ai jamais fait semblant de courir quand quelqu'un me voit dehors en jogging.",
+        "Je n'ai jamais cassé un truc sans le dire.",
+        "Je n'ai jamais inventé une excuse pour partir d'un dîner ennuyeux.",
+        "Je n'ai jamais répondu 'haha' à un message vraiment pas drôle.",
+        "Je n'ai jamais oublié de tirer la chasse.",
+        "Je n'ai jamais menti sur la cause d'un retard.",
+        "Je n'ai jamais sauté une page entière d'un livre par flemme.",
+        "Je n'ai jamais fait semblant d'aimer une recette d'un proche.",
+        "Je n'ai jamais joué les malades pour rester au lit.",
+        "Je n'ai jamais signé un truc sans le lire.",
+        "Je n'ai jamais menti sur le nombre de fois où je fais du sport.",
+        "Je n'ai jamais fait semblant d'écouter un message vocal long.",
+        "Je n'ai jamais répété un truc déjà entendu en croyant que c'était nouveau."
     ],
 
     hot: [
@@ -155,7 +239,28 @@ export const QUESTIONS_NEVER_HAVE_I_EVER: any = {
         "Je n'ai jamais fait quelque chose de risqué.",
         "Je n'ai jamais caché une relation.",
         "Je n'ai jamais eu un crush honteux.",
-        "Je n'ai jamais été attiré sans raison."
+        "Je n'ai jamais été attiré sans raison.",
+        // === Ajouts v1.0.1 ===
+        "Je n'ai jamais menti sur le nombre de mes partenaires.",
+        "Je n'ai jamais embrassé quelqu'un de mes amis.",
+        "Je n'ai jamais ghosté après une nuit.",
+        "Je n'ai jamais menti pour avoir un date.",
+        "Je n'ai jamais regardé du contenu coquin en public (transports, etc.).",
+        "Je n'ai jamais pleuré dans les bras de quelqu'un que je connaissais à peine.",
+        "Je n'ai jamais répondu à un message d'un ex à 3h du mat'.",
+        "Je n'ai jamais fait un date sponsorisé (paye le resto).",
+        "Je n'ai jamais aimé secrètement quelqu'un d'engagé.",
+        "Je n'ai jamais fait un voyage juste pour rejoindre un date.",
+        "Je n'ai jamais menti sur ma situation amoureuse.",
+        "Je n'ai jamais embrassé quelqu'un alors que je n'en avais pas envie.",
+        "Je n'ai jamais bu juste pour oser flirter.",
+        "Je n'ai jamais eu un coup de cœur en 30 secondes.",
+        "Je n'ai jamais espionné les stories d'un ex.",
+        "Je n'ai jamais inventé un faux numéro pour me débarrasser de quelqu'un.",
+        "Je n'ai jamais eu un crush sur le/la pote de quelqu'un ici.",
+        "Je n'ai jamais demandé un service à un ex après une rupture.",
+        "Je n'ai jamais imaginé un futur avec quelqu'un qui ne me connaissait pas.",
+        "Je n'ai jamais regretté un message envoyé bourré."
     ],
 
     trash: [
@@ -178,6 +283,27 @@ export const QUESTIONS_NEVER_HAVE_I_EVER: any = {
         "Je n'ai jamais fait la victime.",
         "Je n'ai jamais fui mes responsabilités.",
         "Je n'ai jamais gardé un secret lourd.",
-        "Je n'ai jamais été clairement en tort."
+        "Je n'ai jamais été clairement en tort.",
+        // === Ajouts v1.0.1 ===
+        "Je n'ai jamais menti dans un CV.",
+        "Je n'ai jamais profité d'un ami pour me sentir mieux.",
+        "Je n'ai jamais fait un mauvais coup à un coloc.",
+        "Je n'ai jamais utilisé Internet pour stalker méchamment.",
+        "Je n'ai jamais menti sur la cause d'une dispute.",
+        "Je n'ai jamais fait semblant de pleurer pour avoir gain de cause.",
+        "Je n'ai jamais déçu volontairement quelqu'un.",
+        "Je n'ai jamais joué avec les sentiments de quelqu'un.",
+        "Je n'ai jamais menti à un boss pour partir tôt.",
+        "Je n'ai jamais fait une crasse à un voisin.",
+        "Je n'ai jamais sous-évalué un proche pour qu'il ait moins confiance.",
+        "Je n'ai jamais pris un truc à quelqu'un dans la rue (ramassé mais pas rendu).",
+        "Je n'ai jamais fait croire à un drame pour m'en sortir.",
+        "Je n'ai jamais usé d'arguments bidons pour gagner une discussion.",
+        "Je n'ai jamais menti à mes parents sur ma vie pro/amoureuse.",
+        "Je n'ai jamais gardé volontairement de l'argent rendu en trop.",
+        "Je n'ai jamais saboté un projet de groupe.",
+        "Je n'ai jamais publié quelque chose juste pour faire chier quelqu'un.",
+        "Je n'ai jamais menti pour éviter un cadeau de mariage.",
+        "Je n'ai jamais traité quelqu'un d'amical alors que je le déteste."
     ]
 };

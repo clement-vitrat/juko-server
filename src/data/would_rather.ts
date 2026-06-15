@@ -47,7 +47,23 @@ export const QUESTIONS_WOULD_RATHER: Record<string, { A: string, B: string }[]> 
         { A: "Avoir un corps couvert de paillettes", B: "Avoir un corps couvert de peinture" },
         { A: "Ne plus jamais utiliser de téléphone", B: "Ne plus jamais utiliser d’ordinateur" },
         { A: "Avoir des bras qui s’allongent", B: "Avoir des jambes qui rétrécissent" },
-        { A: "Toujours éternuer confettis", B: "Toujours tousser des paillettes" }
+        { A: "Toujours éternuer confettis", B: "Toujours tousser des paillettes" },
+        // === Ajouts v1.0.1 ===
+        { A: "Avoir un GPS qui dit toujours 'recalcul'", B: "Avoir un correcteur d'orthographe qui rajoute des fautes" },
+        { A: "Ne plus jamais regarder de séries", B: "Ne plus jamais écouter de musique en voiture" },
+        { A: "Toujours être le sujet d'un meme viral", B: "Ne jamais comprendre les memes des autres" },
+        { A: "Avoir un téléphone qui sonne en pleine nuit chaque jour", B: "Avoir un voisin qui chante sous la douche à 6h" },
+        { A: "Devoir lire à voix haute tout ce que tu écris", B: "Devoir écrire tout ce que tu dis" },
+        { A: "Vivre dans un avion en permanence", B: "Vivre dans un train en permanence" },
+        { A: "Avoir une voix d'enfant pour toujours", B: "Avoir une voix de vieillard pour toujours" },
+        { A: "Manger un Tupperware oublié 3 mois au frigo", B: "Boire l'eau d'un vase de fleurs fanées" },
+        { A: "Avoir des bras de Tyrannosaure", B: "Avoir des jambes de flamant rose" },
+        { A: "Vivre dans un IKEA fermé la nuit", B: "Vivre dans un Decathlon fermé la nuit" },
+        { A: "Toujours porter une cravate avec un short", B: "Toujours porter un nœud papillon avec un jogging" },
+        { A: "Avoir le rire de Mario", B: "Avoir le rire de la sorcière de Blanche-Neige" },
+        { A: "Ne plus jamais utiliser de papier toilette", B: "Ne plus jamais utiliser de savon" },
+        { A: "Avoir un parapluie indestructible mais hideux", B: "Avoir un parapluie magnifique qui se casse au premier coup de vent" },
+        { A: "Croiser ton crush en costume de licorne", B: "Croiser ton crush en train de pleurer dans un Burger King" }
     ],
 
     hot: [
@@ -77,7 +93,23 @@ export const QUESTIONS_WOULD_RATHER: Record<string, { A: string, B: string }[]> 
         { A: "Avoir une situation gênante au lit", B: "Voir quelqu’un dans une situation gênante au lit" },
         { A: "Être découvert en train de fantasmer", B: "Découvrir quelqu’un en train de fantasmer" },
         { A: "Tomber amoureux de la mauvaise personne", B: "Que la mauvaise personne tombe amoureuse de toi" },
-        { A: "Être découvert en train de mentir au lit", B: "Mentir sur ton expérience au lit" }
+        { A: "Être découvert en train de mentir au lit", B: "Mentir sur ton expérience au lit" },
+        // === Ajouts v1.0.1 ===
+        { A: "Faire une déclaration au mauvais moment", B: "Que quelqu'un te fasse une déclaration au mauvais moment" },
+        { A: "Avoir un date qui se termine sur un fou rire", B: "Avoir un date qui se termine sur un débat politique" },
+        { A: "Être surpris en train de danser seul devant un miroir", B: "Être surpris en train de parler tout seul" },
+        { A: "Que tes parents lisent tes DMs avec ton crush", B: "Que ton crush lise les DMs de tes parents" },
+        { A: "Ne plus jamais embrasser", B: "Ne plus jamais tenir la main" },
+        { A: "Sortir avec quelqu'un qui parle dans son sommeil", B: "Sortir avec quelqu'un qui ronfle à plein régime" },
+        { A: "Avoir un crush qui rote en mangeant", B: "Avoir un crush qui mâche bouche ouverte" },
+        { A: "Un date au restaurant le plus cher de la ville", B: "Un date à Disneyland" },
+        { A: "Sortir avec quelqu'un qui ne ferme jamais le tube de dentifrice", B: "Sortir avec quelqu'un qui laisse toujours la cuvette ouverte" },
+        { A: "Être en couple avec quelqu'un qui aime ton ex", B: "Être en couple avec quelqu'un que ton ex aime" },
+        { A: "Faire un date sans te brosser les dents", B: "Faire un date sans t'être douché" },
+        { A: "Avouer ton crush devant tous tes amis", B: "Avouer ton crush devant la famille de la personne" },
+        { A: "Faire un câlin à un inconnu dans le métro", B: "Faire la bise à un inconnu dans la rue" },
+        { A: "Être en couple avec quelqu'un qui parle trop fort", B: "Être en couple avec quelqu'un qui ne parle pas assez" },
+        { A: "Avoir une voix charmante mais un physique étrange", B: "Avoir un physique charmant mais une voix étrange" }
     ],
 
     trash: [
@@ -100,6 +132,17 @@ export const QUESTIONS_WOULD_RATHER: Record<string, { A: string, B: string }[]> 
         { A: "Se faire mordre par un chien", B: "Se faire griffer par un chat" },
         { A: "Tomber dans des excréments", B: "Marcher dans de la boue jusqu’aux genoux" },
         { A: "Avoir une odeur corporelle insupportable pendant une journée", B: "Avoir des vêtements totalement sales pendant une journée" },
-        { A: "Être poursuivi par un insecte géant", B: "Être poursuivi par un petit animal agressif" }
+        { A: "Être poursuivi par un insecte géant", B: "Être poursuivi par un petit animal agressif" },
+        // === Ajouts v1.0.1 ===
+        { A: "Avoir un bouton géant entre les yeux le jour d'un date", B: "Avoir une mauvaise haleine pendant tout le date" },
+        { A: "Lire toutes les conversations de tes ex à voix haute", B: "Lire toutes les conversations de tes parents à voix haute" },
+        { A: "Te faire larguer en plein restaurant", B: "Larguer ton/ta partenaire en plein restaurant" },
+        { A: "Boire un verre où quelqu'un a craché", B: "Manger un plat où quelqu'un a éternué" },
+        { A: "Avoir un pet incontrôlable pendant une réunion", B: "Avoir un rot incontrôlable pendant un dîner aux chandelles" },
+        { A: "Glisser dans un bain d'huile en public", B: "Tomber dans une flaque géante devant ton crush" },
+        { A: "Avoir tes parents lisant ton journal intime à voix haute", B: "Avoir tes voisins entendant tes pires conversations" },
+        { A: "Manger un yaourt périmé depuis 6 mois", B: "Boire un jus de fruits laissé au soleil 3 jours" },
+        { A: "Être contraint de fermer ton compte Insta pendant 1 an", B: "Être contraint de publier 1 selfie par jour pendant 1 an" },
+        { A: "Te tromper d'urne aux élections", B: "Te tromper de prénom au passage à l'autel" }
     ]
 };
