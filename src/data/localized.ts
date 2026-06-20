@@ -1,23 +1,10 @@
 /* ==================================================
-   JUKO — Helper multi-langue pour contenus de jeux
+   JUKO — Helper multi-langue pour contenus de jeux (SERVER)
    ==================================================
-   Tous les fichiers de données peuvent maintenant exporter un objet
-   { fr: [...], en: [...], es: [...], ... } et utiliser ce helper
-   pour récupérer la bonne version selon la langue active.
-
-   Fallback automatique : si la langue demandée est manquante,
-   on retourne en EN. Si EN manque aussi, on retourne FR.
-
-   USAGE :
-     import { pickLocale } from '../data/localized';
-     import { QUIZ_DATA } from '../data/quiz';
-
-     const locale = useLocale(); // 'fr' | 'en' | ...
-     const data = pickLocale(QUIZ_DATA, locale); // -> tableau dans la bonne langue
+   Version server : autonome, pas de dépendance à i18n client.
 */
 
-import type { Locale } from '../i18n';
-
+export type Locale = 'fr' | 'en' | 'es' | 'de' | 'pt' | 'it';
 export type LocaleCode = Locale;
 export type LocalizedSet<T> = Partial<Record<Locale, T>>;
 
@@ -34,13 +21,12 @@ export function pickLocale<T>(set: LocalizedSet<T> | T, locale: LocaleCode): T {
     if (!('fr' in s) && !('en' in s)) {
         return set as T;
     }
-    const firstDefined = Object.values(s).find((v): v is T => v !== undefined);
-    return s[locale] ?? s.en ?? s.fr ?? firstDefined;
+    const firstDefined = Object.values(s).find((v): v is T => v !== undefined) as T;
+    return (s[locale] ?? s.en ?? s.fr ?? firstDefined) as T;
 }
 
 /**
  * Variante pour les datasets segmentés par catégorie.
- * Ex: QUESTIONS_MOST_LIKELY = { fr: { party: [...], hot: [...] }, en: {...} }
  */
 export function pickLocaleCategory<TCategory>(
     set: LocalizedSet<Record<string, TCategory>> | Record<string, TCategory>,

@@ -2,7 +2,7 @@ import { Server } from 'socket.io';
 import { Player, Room } from '../types/types'; 
 import { QUESTIONS_MOST_LIKELY, QUESTIONS_NEVER_HAVE_I_EVER } from '../data/questions';
 import { UNDERCOVER_WORDS } from '../data/words'; 
-import { QUESTIONS_WOULD_RATHER } from '../data/would_rather'; 
+import { WOULD_RATHER_DILEMMES } from '../data/would_rather'; 
 import { RED_FLAGS_DATA } from '../data/red_flags';
 import { PHRASEUR_DATA } from '../data/phraseur'; 
 import { PICTIONARY_WORDS } from '../data/pictionary';
@@ -230,7 +230,7 @@ export class GameHandler {
             room.gameState.currentQuestion = { id: `q_${Date.now()}`, type: 'red_flags', perk: perk, flag: flag };
         }
         else if (room.gameType === 'would_rather') {
-            const list = this.getSafeList(QUESTIONS_WOULD_RATHER, category, 'party');
+            const list = this.getSafeList(WOULD_RATHER_DILEMMES, category, 'party');
             
             // On parse pour l'historique car would_rather stocke des objets
             const previousQs = usedQs.map((u: string) => { try { return JSON.parse(u).A } catch(e) { return "" } });
@@ -542,8 +542,8 @@ export class GameHandler {
             mrWhiteId,
             words: wordPair,
             // Compat ascendante : spyId = premier imposteur (au cas où un client v1 lit ça)
-            spyId: spyIds[0] || null,
-        };
+            spyId: spyIds[0] || '',
+        } as any;
 
         room.gameState.currentQuestion = {
             id: `q_${Date.now()}`,
@@ -590,8 +590,7 @@ export class GameHandler {
             if (count > maxVotes) { maxVotes = count; eliminatedId = id; }
         }
 
-        // @ts-ignore
-        const data = room.gameState.undercoverData;
+        const data = room.gameState.undercoverData as any;
         if (!data) return;
 
         // Compat : spyIds (v2) ou spyId (v1)
