@@ -503,7 +503,7 @@ export class GameHandler {
     }
 
     // ==========================================
-    //               UNDERCOVER
+    //               UNDERCOVER (v2 - custom rules)
     // ==========================================
     startUndercoverRound(io: Server, room: Room) {
         const wordsList = Array.isArray(UNDERCOVER_WORDS) ? UNDERCOVER_WORDS : [];
@@ -511,14 +511,39 @@ export class GameHandler {
 
         const wordPair = this.getUniqueRandom(wordsList, []);
         const players = room.players;
-        const spyIndex = Math.floor(Math.random() * players.length);
-        const spyId = players[spyIndex].id;
+        const n = players.length;
+
+        // --- CONFIG CUSTOM ---
+        // undercoverCount: 1 par défaut, max floor((n-1)/2) pour garder une majorité de civils
+        // mrWhite: true pour activer le rôle bonus (1 joueur sans mot)
+        const cfg: any = room.gameConfig || {};
+        const requestedSpies = Math.max(1, Math.min(3, parseInt(cfg.undercoverCount) || 1));
+        const maxAllowedSpies = Math.max(1, Math.floor((n - 1) / 2));
+        const numSpies = Math.min(requestedSpies, maxAllowedSpies);
+        const wantMrWhite = !!cfg.mrWhite && n >= 4; // Mr. White seulement à 4+ joueurs
+
+        // --- DISTRIBUTION DES RÔLES ---
+        // Fisher-Yates shuffle pour répartir aléatoirement
+        const shuffled = [...players];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        const spyIds: string[] = shuffled.slice(0, numSpies).map(p => p.id);
+        const mrWhiteId: string | null = wantMrWhite ? shuffled[numSpies]?.id || null : null;
 
         room.gameState.currentRound = 1;
         room.gameState.maxRounds = 1;
         room.gameState.votes = {};
         // @ts-ignore
-        room.gameState.undercoverData = { spyId: spyId, words: wordPair };
+        room.gameState.undercoverData = {
+            spyIds,
+            mrWhiteId,
+            words: wordPair,
+            // Compat ascendante : spyId = premier imposteur (au cas où un client v1 lit ça)
+            spyId: spyIds[0] || null,
+        };
 
         room.gameState.currentQuestion = {
             id: `q_${Date.now()}`,
@@ -526,11 +551,22 @@ export class GameHandler {
             text: "Démasquez l'intrus !"
         };
 
+        // Envoi privé à chaque joueur de son rôle + mot
         players.forEach(player => {
-            const isSpy = player.id === spyId;
-            const secretWord = isSpy ? wordPair.undercover : wordPair.civil;
-            const role = isSpy ? 'undercover' : 'civil';
-            io.to(player.socketId).emit('your_secret', { word: secretWord, role: role });
+            const isSpy = spyIds.includes(player.id);
+            const isMrWhite = player.id === mrWhiteId;
+            let role: 'civil' | 'undercover' | 'mr_white' = 'civil';
+            let secretWord = wordPair.civil;
+
+            if (isMrWhite) {
+                role = 'mr_white';
+                secretWord = ''; // Pas de mot pour Mr. White
+            } else if (isSpy) {
+                role = 'undercover';
+                secretWord = wordPair.undercover;
+            }
+
+            io.to(player.socketId).emit('your_secret', { word: secretWord, role });
         });
 
         io.to(room.id).emit('new_round', {
@@ -558,16 +594,46 @@ export class GameHandler {
         const data = room.gameState.undercoverData;
         if (!data) return;
 
-        const spyFound = eliminatedId === data.spyId;
-        const winnerTeam = spyFound ? 'civils' : 'spy';
+        // Compat : spyIds (v2) ou spyId (v1)
+        let spyIds: string[] = [];
+        if (Array.isArray(data.spyIds) && data.spyIds.length > 0) {
+            spyIds = data.spyIds;
+        } else if (data.spyId) {
+            spyIds = [data.spyId];
+        }
+        const mrWhiteId: string | null = data.mrWhiteId || null;
 
-        if (spyFound) {
+        const eliminatedWasSpy = eliminatedId !== null && spyIds.includes(eliminatedId);
+        const eliminatedWasMrWhite = eliminatedId !== null && eliminatedId === mrWhiteId;
+
+        let winnerTeam: 'civils' | 'spy' | 'mr_white';
+        let eliminatedRole: 'undercover' | 'mr_white' | 'civil';
+
+        if (eliminatedWasMrWhite) {
+            // Mr. White éliminé → civils gagnent (et Mr. White peut tenter de deviner le mot pour rattraper - feature future)
+            winnerTeam = 'civils';
+            eliminatedRole = 'mr_white';
+        } else if (eliminatedWasSpy) {
+            winnerTeam = 'civils';
+            eliminatedRole = 'undercover';
+        } else {
+            // Un civil a été éliminé : les imposteurs gagnent
+            winnerTeam = 'spy';
+            eliminatedRole = 'civil';
+        }
+
+        // Attribution des scores
+        if (winnerTeam === 'civils') {
             room.players.forEach(p => {
-                if (p.id !== data.spyId) p.score += 1;
+                const isSpy = spyIds.includes(p.id);
+                const isMrWhite = p.id === mrWhiteId;
+                if (!isSpy && !isMrWhite) p.score += 1;
             });
         } else {
-            const spy = room.players.find(p => p.id === data.spyId);
-            if (spy) spy.score += 3;
+            // Les imposteurs (et Mr. White, par solidarité du chaos) gagnent 3 pts
+            room.players.forEach(p => {
+                if (spyIds.includes(p.id) || p.id === mrWhiteId) p.score += 3;
+            });
         }
 
         io.to(room.id).emit('round_results', {
@@ -576,8 +642,12 @@ export class GameHandler {
             scores: results,
             winnerId: eliminatedId,
             undercoverInfo: {
-                spyId: data.spyId,
-                winnerTeam: winnerTeam,
+                // Compat ascendante : spyId = premier spy
+                spyId: spyIds[0] || null,
+                spyIds,
+                mrWhiteId,
+                eliminatedRole,
+                winnerTeam,
                 civilWord: data.words.civil,
                 spyWord: data.words.undercover
             }
