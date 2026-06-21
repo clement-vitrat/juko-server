@@ -13,7 +13,6 @@ export type LocalizedSet<T> = Partial<Record<Locale, T>>;
  * Fallback : locale demandée → en → fr → premier disponible.
  */
 export function pickLocale<T>(set: LocalizedSet<T> | T, locale: LocaleCode): T {
-    // Si ce n'est pas un set localisé, on retourne tel quel (compat legacy)
     if (!set || typeof set !== 'object' || Array.isArray(set)) {
         return set as T;
     }
