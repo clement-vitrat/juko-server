@@ -231,14 +231,18 @@ export class GameHandler {
         }
         else if (room.gameType === 'would_rather') {
             const list = this.getSafeList(WOULD_RATHER_DILEMMES, category, 'party');
-            
-            // On parse pour l'historique car would_rather stocke des objets
-            const previousQs = usedQs.map((u: string) => { try { return JSON.parse(u).A } catch(e) { return "" } });
-            
+
+            const previousQs = usedQs.map((u: string) => {
+                try { const p = JSON.parse(u); return p.a || p.A || ""; } catch(e) { return ""; }
+            });
+
             const q = this.getUniqueRandom(list, previousQs);
             room.gameState.usedQuestions.push(JSON.stringify(q));
 
-            room.gameState.currentQuestion = { id: `q_${Date.now()}`, type: 'would_rather', optionA: q.A, optionB: q.B };
+            // Format actuel : { a, b } ; compat ancienne : { A, B }
+            const optA = q.a || q.A || "?";
+            const optB = q.b || q.B || "?";
+            room.gameState.currentQuestion = { id: `q_${Date.now()}`, type: 'would_rather', optionA: optA, optionB: optB };
         }
         else if (room.gameType === 'the_closest') {
             this.startClosestRound(io, room);
